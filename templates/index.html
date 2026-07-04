@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Placement Prediction</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+<i class="fa-solid fa-graduation-cap"></i>
+Ram prakash
+</div>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<div class="container">
+
+<div class="left">
+
+<h1>Placement Prediction System</h1>
+
+<p>
+Predict student placement chances using
+Machine Learning based on academic and skill set.
+</p>
+
+<form action="/predict" method="post">
+
+<div class="grid">
+
+<div class="input-box">
+<i class="fa-solid fa-user-graduate"></i>
+<input type="number" step="0.01"
+name="cgpa"
+placeholder="CGPA"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-user"></i>
+<input type="number" step="0.01"
+name="softskills"
+placeholder="Soft Skills Rating"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-briefcase"></i>
+<input type="number"
+name="internships"
+placeholder="Internships"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-regular fa-star"></i>
+<input type="number"
+name="extra"
+placeholder="Extracurricular (0/1)"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-code"></i>
+<input type="number"
+name="projects"
+placeholder="Projects"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-laptop-code"></i>
+<input type="number"
+name="training"
+placeholder="Placement Training"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-award"></i>
+<input type="number"
+name="workshops"
+placeholder="Workshops"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-book"></i>
+<input type="number"
+step="0.01"
+name="ssc"
+placeholder="SSC Marks"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-chart-column"></i>
+<input type="number"
+step="0.01"
+name="aptitude"
+placeholder="Aptitude Score"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-school"></i>
+<input type="number"
+step="0.01"
+name="hsc"
+placeholder="HSC Marks"
+required>
+</div>
+
+</div>
+
+<button class="predict-btn">
+<i class="fa-solid fa-magnifying-glass"></i>
+Predict Placement
+</button>
+
+</form>
+
+<div class="result">
+
+{{ prediction_text }}
+
+</div>
+
+</div>
+
+<div class="right">
+
+<img src="{{ url_for('static', filename='download3.png') }}" class="student-img" alt="Student Image">
+
+
+
+</div>
+
+</div>
+
+</body>
+</html>
